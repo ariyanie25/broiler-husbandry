@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Broiler Growth Analysis: Derivatives in Action</title>
+    <!-- Chart.js CDN -->
+    <script src="[cdn.jsdelivr.net](https://cdn.jsdelivr.net/npm/chart.js)"></script>
+    <!-- MathJax CDN for LaTeX rendering -->
+    <script async src="[cdn.jsdelivr.net](https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js)"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+            margin-top: 25px;
+        }
+        p {
+            margin-bottom: 10px;
+        }
+        .chart-container {
+            position: relative;
+            height: 400px;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .code-block {
+            background-color: #e8f4f8;
+            padding: 15px;
+            border-left: 5px solid #3498db;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+            white-space: pre-wrap;
+        }
+        .formula {
+            display: block;
+            margin: 20px 0;
+            font-size: 1.1em;
+            text-align: center;
+        }
+        #derivative-output {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #d1ecf1;
+            border: 1px solid #bee5eb;
+            border-radius: 5px;
+            color: #0c5460;
+        }
+        #derivative-output strong {
+            color: #093c44;
+        }
+        .math-display {
+            display: block;
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1.2em;
+        }
+        .citation {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Broiler Growth Analysis: Application of Derivatives in Bioscience</h1>
+        <p>
+            Welcome, Agrotech student! This interactive tool demonstrates how derivatives can be applied in realistic Malaysian bioscience scenarios, specifically within broiler husbandry. Understanding growth rates is critical for optimizing production and managing costs effectively.
+        </p>
+
+        <h2>The Bioscience Problem: Optimizing Broiler Growth</h2>
+        <p>
+            In commercial broiler production, maximizing weight gain while minimizing feed costs is paramount. Broilers are typically harvested around 6 weeks of age. Feed constitutes a significant portion (up to 70%) of total production costs. By modeling the growth curve and its rate of change, farmers can make informed decisions about nutrition, management, and optimal slaughter age. Analyzing the growth curve helps predict final body weight and allows for efficient resource allocation [link.springer.com](https://link.springer.com/article/10.1007/s11250-022-03082-1?error=cookies_not_supported&code=6e10822f-a685-4924-91d9-f9fc9e2dcf49).
+        </p>
+        <p>
+            Several mathematical models, such as the Gompertz function, are commonly used because they accurately describe growth patterns and have biologically meaningful parameters [link.springer.com](https://link.springer.com/article/10.1007/s11250-022-03082-1?error=cookies_not_supported&code=6e10822f-a685-4924-91d9-f9fc9e2dcf49) [ijresonline.com](https://www.ijresonline.com/archives/ijres-v11i4p101). The derivative of the growth function tells us the instantaneous rate of weight gain, which is crucial for identifying peak growth phases and adapting husbandry practices accordingly.
+        </p>
+
+        <h2>Mathematical Models</h2>
+        <h3>Growth Function (Body Weight over time, f(x))</h3>
+        <span class="math-display">
+            $$ f(x) = A \cdot e^{-B \cdot e^{-K \cdot x}} $$
+        </span>
+        <p>
+            This is a Gompertz-like function modeling the body weight (in grams) of a broiler chicken at a given age (in days).
+        </p>
+        <ul>
+            <li>$$x$$: Age of broiler (days)</li>
+            <li>$$f(x)$$: Body weight (grams)</li>
+            <li>$$A$$: Asymptotic body weight (maximum theoretically achievable weight)</li>
+            <li>$$B$$: A parameter related to initial body weight</li>
+            <li>$$K$$: Maturation rate (rate at which growth slows down)</li>
+        </ul>
+
+        <h3>Derivative of Growth Function (Rate of Growth, f'(x))</h3>
+        <span class="math-display">
+            $$ f'(x) = A \cdot B \cdot K \cdot e^{-K \cdot x} \cdot e^{-B \cdot e^{-K \cdot x}} $$
+        </span>
+        <p>
+            This derivative represents the instantaneous rate of weight gain (grams per day) at age $$x$$. A higher positive value indicates faster growth.
+        </p>
+
+        <h2>Broiler Growth Curve</h2>
+        <p>
+            The graph below illustrates a typical growth curve for a commercial broiler chicken. Click anywhere on the blue growth curve to see the calculated rate of change (derivative) at that specific age and a simple explanation of what it means.
+        </p>
+        <div class="chart-container">
+            <canvas id="growthChart"></canvas>
+        </div>
+
+        <div id="derivative-output">
+            Click on the "Broiler Weight (g)" curve above to see the instantaneous rate of change!
+        </div>
+
+        <h3>Realistic Data Points</h3>
+        <p>The data points are based on realistic growth patterns observed in commercial broilers, influenced by studies analyzing growth in tropical climates (e.g., Ghana) and other broiler genetics [link.springer.com](https://link.springer.com/article/10.1007/s11250-022-03082-1?error=cookies_not_supported&code=6e10822f-a685-4924-91d9-f9fc9e2dcf49) [assets-eu.researchsquare.com](https://assets-eu.researchsquare.com/files/rs-985098/v1/bd8c6426-0df5-4c2b-bf6a-6996c944cb72.pdf?c=1643082853).</p>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Function parameters for the Gompertz-like model
+            const A = 3000; // Asymptotic weight in grams (e.g., final weight around 3kg)
+            const B = 4.5;  // Initial growth parameter
+            const K = 0.08; // Maturation rate
+
+            // Growth function f(x)
+            function growthFunction(x) {
+                return A * Math.exp(-B * Math.exp(-K * x));
+            }
+
+            // Derivative function f'(x)
+            function derivativeFunction(x) {
+                return A * B * K * Math.exp(-K * x) * Math.exp(-B * Math.exp(-K * x));
+            }
+
+            // Generate data points
+            const labels = []; // Days
+            const growthData = []; // f(x) values
+            const derivativeData = []; // f'(x) values (for visualization of the derivative curve)
+            for (let i = 0; i <= 42; i++) { // Broiler grow-out period is typically up to 42 days (6 weeks)
+                labels.push(i);
+                growthData.push(growthFunction(i));
+                derivativeData.push(derivativeFunction(i));
+            }
+
+            const ctx = document.getElementById('growthChart').getContext('2d');
+            const growthChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Broiler Weight (g)',
+                        data: growthData,
+                        borderColor: 'rgba(52, 152, 219, 1)',
+                        backgroundColor: 'rgba(52, 152, 219, 0.2)',
+                        fill: false,
+                        tension: 0.4,
+                        pointRadius: 3,
+                        pointHoverRadius: 7,
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'Rate of Weight Gain (g/day)', // This is the derivative curve
+                        data: derivativeData,
+                        borderColor: 'rgba(231, 76, 60, 1)',
+                        backgroundColor: 'rgba(231, 76, 60, 0.2)',
+                        fill: false,
+                        tension: 0.4,
+                        pointRadius: 0, // Don't show points by default
+                        pointHoverRadius: 0,
+                        borderWidth: 1,
+                        yAxisID: 'y1', // Assign to a different Y-axis
+                        hidden: true // Hide derivative curve by default
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    scales: {
+                        x: {
+                            type: 'linear',
+                            title: {
+                                display: true,
+                                text: 'Age (Days)',
+                                font: { size: 14, weight: 'bold' }
+                            },
+                            beginAtZero: true
+                        },
+                        y: {
+                            type: 'linear',
+                            position: 'left',
+                            title: {
+                                display: true,
+                                text: 'Body Weight (grams)',
+                                font: { size: 14, weight: 'bold' }
+                            },
+                            beginAtZero: true
+                        },
+                        y1: { // Second Y-axis for the derivative
+                            type: 'linear',
+                            position: 'right', // Align to the right
+                            title: {
+                                display: true,
+                                text: 'Rate of Gain (g/day)',
+                                font: { size: 14, weight: 'bold' }
+                            },
+                            beginAtZero: true,
+                            grid: {
+                                drawOnChartArea: false // Only draw grid lines for the first y-axis
+                            }
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                title: function(context) {
+                                    return `Day: ${context[0].parsed.x}`;
+                                },
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.datasetIndex === 0) { // Broiler Weight
+                                        label += `${context.parsed.y.toFixed(2)} g`;
+                                    } else { // Rate of Weight Gain
+                                        label += `${context.parsed.y.toFixed(2)} g/day`;
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    onClick: function(event, elements) {
+                        if (elements.length > 0) {
+                            const clickedElement = elements[0];
+                            // Only respond to clicks on the first dataset (Broiler Weight)
+                            if (clickedElement.datasetIndex === 0) {
+                                const dataIndex = clickedElement.index;
+                                const xValue = labels[dataIndex]; // Age in days
+                                const clickedWeight = growthData[dataIndex];
+                                const calculatedDerivative = derivativeFunction(xValue);
+
+                                // Update output div
+                                const outputDiv = document.getElementById('derivative-output');
+                                outputDiv.innerHTML = `
+                                    <strong>At Day ${xValue}:</strong><br>
+                                    Current Weight: ${clickedWeight.toFixed(2)} g<br>
+                                    Instantaneous Rate of Weight Gain (f'(${xValue})): ${calculatedDerivative.toFixed(2)} g/day
+                                `;
+
+                                // Layman explanation
+                                if (calculatedDerivative > 50) { // A simplified threshold
+                                    outputDiv.innerHTML += `<br> <br> This means the broiler is gaining weight very quickly. This is typically observed during the rapid growth phase, indicating efficient feed conversion.`;
+                                } else if (calculatedDerivative > 20) {
+                                    outputDiv.innerHTML += `<br> <br> The broiler is still gaining weight at a good rate. This is common during the middle stages of growth.`;
+                                } else {
+                                    outputDiv.innerHTML += `<br> <br> The rate of weight gain is slowing down. This occurs as the broiler approaches its asymptotic weight, and feed conversion efficiency may decrease.`;
+                                }
+
+                                // Temporarily highlight the point and derivative for clarity
+                                highlightPoint(xValue, calculatedDerivative);
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Function to highlight a point and its derivative on the chart
+            function highlightPoint(day, derivative) {
+                // Clear previous highlights
+                growthChart.data.datasets[0].pointBackgroundColor = growthData.map(() => 'rgba(52, 152, 219, 1)');
+                growthChart.data.datasets[0].pointBorderColor = growthData.map(() => 'rgba(52, 152, 219, 1)');
+                growthChart.data.datasets[0].pointRadius = growthData.map(() => 3);
+
+                // Find the index for the given day
+                const index = labels.indexOf(day);
+                if (index !== -1) {
+                    // Highlight the clicked point on the growth curve
+                    growthChart.data.datasets[0].pointBackgroundColor[index] = 'rgba(255, 99, 132, 1)';
+                    growthChart.data.datasets[0].pointBorderColor[index] = 'rgba(255, 99, 132, 1)';
+                    growthChart.data.datasets[0].pointRadius[index] = 10;
+                }
+                growthChart.update();
+            }
+        });
+    </script>
+</body>
+</html>
